@@ -19,7 +19,7 @@ others. If you are a packager for such a distribution, you may
 `contact <http://pv-bull.github.com/sequencer/index.html#contact>`_
 us.
 
-With easy_install (standard case for normal users): 
+**With easy_install (standard case for normal users)**: 
 
     Stable releases of the sequencer are best installed via pip or
     easy_install since dependencies will be taken into account.  We
@@ -33,7 +33,7 @@ With easy_install (standard case for normal users):
     
     $ easy_install --user sequencer
 
-Using the tarball (for packagers mostly):
+**Using the tarball (for packagers mostly)**:
 
   Alternatively, you may download the latest tarball from
   https://github.com/pv-bull/sequencer/downloads
