@@ -101,7 +101,7 @@ sequencer. The instruction **dbadd** requires various parameters::
   sequencer: error: dbadd: expected 8 arguments, given 0
   $
 
-The main important stuff at this stage are the ruleset name 'pping' and the
+The main important stuff at this stage are the ruleset 'pping' and the
 action: 'ping -nq -c 1 %name'. Basically, we specify ping to be quiet
 (-q), to provide numerical output only (-n) and to send only 1
 ECHO_REQUEST (see ping(8) for details). The string '%name' will be
