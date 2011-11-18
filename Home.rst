@@ -13,8 +13,18 @@ center).
 Installation
 ------------
 
-Stable releases of the sequencer are best installed via pip or easy_install.
-We recommend using the latest stable version of the sequencer.
+Currently, the sequencer is not part of any distribution repository:
+neither RedHat/Fedora nor Debian/Ubuntu nor Gentoo/Sabayon nor any
+others. If you are a packager for such a distribution, you may
+`contact <http://pv-bull.github.com/sequencer/index.html#contact>`_
+us.
+
+With easy_install (standard case for normal users)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+
+Stable releases of the sequencer are best installed via pip or
+easy_install since dependencies will be taken into account.  We
+recommend using the latest stable version of the sequencer.
 
 As root::
 
@@ -24,6 +34,8 @@ As a normal user::
 
 $ easy_install --user sequencer
 
+Using the tarball (for packagers mostly)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Alternatively, you may download the latest tarball from
 https://github.com/pv-bull/sequencer/downloads
 
@@ -50,7 +62,7 @@ At that stage, you should have a new command called 'sequencer'[#]_. Check its v
 
 
 .. [#] If you install the package as a normal user, binaries are installed in ~/.local/bin.
-   You might update your PATH therefore before executing the command::
+   You might update your PATH before executing the command::
 
      $ export PATH=~/.local/bin:$PATH
      $ sequencer -V
@@ -58,31 +70,30 @@ At that stage, you should have a new command called 'sequencer'[#]_. Check its v
 Usage example: ping the world!
 ------------------------------
 
-*In the following, we consider the sequencer has been installed as a normal user, nos as the root user.*
+*In the following, we consider the sequencer has been installed as a normal user, not as the root user.*
 
 The sequencer is an engine. It does not do anything by itself. It
 should therefore be configured properly.
 
-In this first example, we will define a new "action" (*ruleset* in the
-sequencer terminology as we will see later) that will perform multiple
-pings in parallel::
+In this first example, we will define a new "command" (*ruleset* in
+the sequencer terminology as we will see later) that will perform
+multiple pings in parallel::
 
   $ sequencer dbcreate
-  $ sequencer dbadd ping cmd ALL ALL 'ping -nq -c 1 %name' NONE NONE 'Ping anything'
+  $ sequencer dbadd pping cmd ALL ALL 'ping -nq -c 1 %name' NONE NONE 'Parallel Ping'
   $ sequencer dbshow
-  ruleset | name | types | filter |     action | depsfinder | dependson |      comments |
-  ----------------------------------------------------------------------------------------
-     ping |  cmd |   ALL |    ALL | ping -c 1 %name |       NONE |      NONE | Ping anything |
+  ruleset | name | types | filter |              action | depsfinder | dependson |      comments | 
+  -------------------------------------------------------------------------------------------------
+    pping |  cmd |   ALL |    ALL | ping -nq -c 1 %name |       NONE |      NONE | Parallel Ping | 
+  
+  $ 
 
-  $
-
-
-The first instruction **dbcreate** create the sequencer table. This is
-where the engine stores its internal stuff.
-
-The second instruction **dbadd** creates a new ruleset called
-'ping'. For the moment, consider a ruleset as a simple action. This
-instruction requires various parameters::
+The first instruction **dbcreate** creates the sequencer table. This
+is where the engine stores its internal stuff. As you may guess,
+**dbshow** displays the sequencer table. The second instruction
+**dbadd** creates a new ruleset called 'ping'. For the moment,
+consider a ruleset as a simple command understood by the
+sequencer. The instruction **dbadd** requires various parameters::
 
   $ sequencer dbadd
   Usage: sequencer [options] dbadd ruleset name types filter action depsfinder dependson comments
@@ -90,112 +101,154 @@ instruction requires various parameters::
   sequencer: error: dbadd: expected 8 arguments, given 0
   $
 
-For the moment, the main important stuff are the ruleset 'ping' and
-the action: 'ping -nq -c 1 %name'. Basically, we specify ping to be
-quiet (-q), to provide numerical output only (-n) and to send only 1
+The main important stuff at this stage are the ruleset name 'pping' and the
+action: 'ping -nq -c 1 %name'. Basically, we specify ping to be quiet
+(-q), to provide numerical output only (-n) and to send only 1
 ECHO_REQUEST (see ping(8) for details). The string '%name' will be
 replaced by the sequencer on execution.
 
-With such a configuration, you can ping various stuff::
+With such a configuration, the sequencer now understand our 'pping'
+*ruleset* and list it as a *shortcut action*::
 
-  $ sequencer ping 192.168.1.[120-122,124] [0-3].pool.ntp.org
-  192.168.1.120#exotic@alien/cmd: PING 192.168.1.120 (192.168.1.120) 56(84) bytes of data.
-  192.168.1.120#exotic@alien/cmd:
-  192.168.1.120#exotic@alien/cmd: --- 192.168.1.120 ping statistics ---
-  192.168.1.120#exotic@alien/cmd: 1 packets transmitted, 1 received, 0% packet loss, time 0ms
-  192.168.1.120#exotic@alien/cmd: rtt min/avg/max/mdev = 0.151/0.151/0.151/0.000 ms
-  192.168.1.124#exotic@alien/cmd: PING 192.168.1.124 (192.168.1.124) 56(84) bytes of data.
-  192.168.1.124#exotic@alien/cmd:
-  192.168.1.124#exotic@alien/cmd: --- 192.168.1.124 ping statistics ---
-  192.168.1.124#exotic@alien/cmd: 1 packets transmitted, 1 received, 0% packet loss, time 0ms
-  192.168.1.124#exotic@alien/cmd: rtt min/avg/max/mdev = 0.224/0.224/0.224/0.000 ms
-  0.pool.ntp.org#exotic@alien/cmd: PING 0.pool.ntp.org (85.17.239.174) 56(84) bytes of data.
-  0.pool.ntp.org#exotic@alien/cmd:
-  0.pool.ntp.org#exotic@alien/cmd: --- 0.pool.ntp.org ping statistics ---
-  0.pool.ntp.org#exotic@alien/cmd: 1 packets transmitted, 1 received, 0% packet loss, time 0ms
-  0.pool.ntp.org#exotic@alien/cmd: rtt min/avg/max/mdev = 70.173/70.173/70.173/0.000 ms
-  1.pool.ntp.org#exotic@alien/cmd: PING 1.pool.ntp.org (109.72.80.61) 56(84) bytes of data.
-  1.pool.ntp.org#exotic@alien/cmd:
-  1.pool.ntp.org#exotic@alien/cmd: --- 1.pool.ntp.org ping statistics ---
-  1.pool.ntp.org#exotic@alien/cmd: 1 packets transmitted, 1 received, 0% packet loss, time 0ms
-  1.pool.ntp.org#exotic@alien/cmd: rtt min/avg/max/mdev = 119.709/119.709/119.709/0.000 ms
-  3.pool.ntp.org#exotic@alien/cmd: PING 3.pool.ntp.org (85.12.35.12) 56(84) bytes of data.
-  3.pool.ntp.org#exotic@alien/cmd:
-  3.pool.ntp.org#exotic@alien/cmd: --- 3.pool.ntp.org ping statistics ---
-  3.pool.ntp.org#exotic@alien/cmd: 1 packets transmitted, 1 received, 0% packet loss, time 0ms
-  3.pool.ntp.org#exotic@alien/cmd: rtt min/avg/max/mdev = 117.566/117.566/117.566/0.000 ms
-  192.168.1.121#exotic@alien/cmd: PING 192.168.1.121 (192.168.1.121) 56(84) bytes of data.
-  192.168.1.121#exotic@alien/cmd:
-  192.168.1.121#exotic@alien/cmd: --- 192.168.1.121 ping statistics ---
-  192.168.1.121#exotic@alien/cmd: 1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 0ms
-  192.168.1.121#exotic@alien/cmd:
-  ERROR - 192.168.1.121#exotic@alien/cmd: [rc=1] [No output on stderr]
-  192.168.1.122#exotic@alien/cmd: PING 192.168.1.122 (192.168.1.122) 56(84) bytes of data.
-  192.168.1.122#exotic@alien/cmd:
-  192.168.1.122#exotic@alien/cmd: --- 192.168.1.122 ping statistics ---
-  192.168.1.122#exotic@alien/cmd: 1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 0ms
-  192.168.1.122#exotic@alien/cmd:
-  ERROR - 192.168.1.122#exotic@alien/cmd: [rc=1] [No output on stderr]
-  2.pool.ntp.org#exotic@alien/cmd: PING 2.pool.ntp.org (89.188.26.129) 56(84) bytes of data.
-  2.pool.ntp.org#exotic@alien/cmd:
-  2.pool.ntp.org#exotic@alien/cmd: --- 2.pool.ntp.org ping statistics ---
-  2.pool.ntp.org#exotic@alien/cmd: 1 packets transmitted, 0 received, 100% packet loss, time 0ms
-  2.pool.ntp.org#exotic@alien/cmd:
+  $ sequencer 
+  Usage: sequencer [global_options] <action> [action_options] <action parameters>
+  
+      <normal actions>:
+          chain: Chain 'depmake', 'seqmake' and 'seqexec' actions.
+          dbadd: Add a rule
+          dbchecksum: Display ruleset checksums
+          dbcopy: Copy a rule or a complete ruleset
+          dbcreate: Create the sequencer table.
+          dbdrop: Remove the sequencer table
+          dbremove: Remove a rule or a complete ruleset
+          dbshow: Show rulesets
+          dbupdate: Update a rule
+          depmake: Compute from the given ruleset the dependency graph of the given components.
+          graphrules: Display the rules graph related to the given ruleset.
+          knowntypes: Display the types known by the given ruleset.
+          seqexec: Execute the given instructions sequence.
+          seqmake: Compute an instructions sequence from the given dependency graph.
+  
+      <shortcut actions (equivalent to 'chain <shortcut>')>:
+          pping
+  
+  sequencer: error: main: wrong number of arguments.
+  $ 
+
+So we can use the shortcut 'pping' directly as in::
+
+  $ sequencer pping tx[1-3,99,102-105,202] [0-3].pool.ntp.org                                            
+  tx1#exotic@alien/cmd: PING tx1 (67.215.77.132) 56(84) bytes of data.
+  tx1#exotic@alien/cmd: 
+  tx1#exotic@alien/cmd: --- tx1 ping statistics ---
+  tx1#exotic@alien/cmd: 1 packets transmitted, 1 received, 0% packet loss, time 0ms
+  tx1#exotic@alien/cmd: rtt min/avg/max/mdev = 51.825/51.825/51.825/0.000 ms
+  tx3#exotic@alien/cmd: PING tx3 (67.215.77.132) 56(84) bytes of data.
+  ...
+  2.pool.ntp.org#exotic@alien/cmd: 
   ERROR - 2.pool.ntp.org#exotic@alien/cmd: [rc=1] [No output on stderr]
+  0.pool.ntp.org#exotic@alien/cmd: PING 0.pool.ntp.org (89.188.26.129) 56(84) bytes of data.
+  0.pool.ntp.org#exotic@alien/cmd: 
+  0.pool.ntp.org#exotic@alien/cmd: --- 0.pool.ntp.org ping statistics ---
+  0.pool.ntp.org#exotic@alien/cmd: 1 packets transmitted, 0 received, 100% packet loss, time 0ms
+  0.pool.ntp.org#exotic@alien/cmd: 
+  ERROR - 0.pool.ntp.org#exotic@alien/cmd: [rc=1] [No output on stderr]
   $
 
+The input of a shortcut is a component list: a space separated list of
+names containing a range expressed between brackets '[]'.
 
-The sequencer now sees our 'ping' *ruleset* as a *shortcut
-action*. The input of this shortcut is a component list: a space
-separated list of names containing a range expressed between brackets
-'[]'.
-
-Before understanding the output, we will modify slightly our
-action. Currently, ping is far too verbose for our purpose: knowing
-who is alive and who is not. Therefore, instead of doing::
+Before understanding the output, we will slightly modify our action:
+currently, ping is far too verbose for our purpose despite the quiet
+flag (-q). We just want to know who is alive and who is
+not. Therefore, instead of doing::
 
   ping -nq -c 1 %name
 
-we will use something like::
+we will use something a bit more complex like::
 
-  /bin/bash -c 'ping -nq -c 1 %name > /dev/null  && echo "Alive" || echo "Unreachable"'
+  /bin/bash -c 'ping -nq -c 1 %name > /dev/null  && echo Alive || echo Unreachable'
 
-By the way this will introduce how the sequencer can be modified. Currently, we still have::
+By the way this will introduce how the sequencer can be modified using **dbupdate**::
+
+  $ sequencer dbupdate
+  Usage: sequencer [options] dbupdate [--nodeps] ruleset_name rule_name <column1>=<value1> <column2>=<value2>...
+  
+  sequencer: error: dbupdate: expected a minimum of 3 arguments, given 0
+  $ 
+
+So here, we do::
+
+  $ sequencer dbupdate pping cmd action="/bin/bash -c 'ping -nq -c 1 %name > /dev/null  && echo Alive || echo Unreachable'"
+
+And since we are only interested (currently) by ruleset and action,
+specify those columns to **dbshow** so the display remains readable::
+
+  $ sequencer dbshow --columns=ruleset,action
+  ruleset |                                                                            action | 
+  ----------------------------------------------------------------------------------------------
+    pping | /bin/bash -c 'ping -nq -c 1 %name > /dev/null  && echo Alive || echo Unreachable' | 
+  
+  $ 
+
+Back to the execution we now have a much better output::
+  
+  $ sequencer pping tx[1-3,99,102-105,202] [0-3].pool.ntp.org
+  tx1#exotic@alien/cmd: Alive
+  tx202#exotic@alien/cmd: Alive
+  tx2#exotic@alien/cmd: Alive
+  tx105#exotic@alien/cmd: Alive
+  tx104#exotic@alien/cmd: Alive
+  tx3#exotic@alien/cmd: Alive
+  tx102#exotic@alien/cmd: Alive
+  tx103#exotic@alien/cmd: Alive
+  tx99#exotic@alien/cmd: Alive
+  0.pool.ntp.org#exotic@alien/cmd: Alive
+  2.pool.ntp.org#exotic@alien/cmd: Alive
+  3.pool.ntp.org#exotic@alien/cmd: Alive
+  1.pool.ntp.org#exotic@alien/cmd: Alive
+  $ 
 
 
-  $ sequencer dbshow
-  ruleset | name | types | filter |          action | depsfinder | dependson |      comments |
-  ---------------------------------------------------------------------------------------------
-     ping |  cmd |   ALL |    ALL | ping -c 1 %name |       NONE |      NONE | Ping anything |
+Using ClusterShell `clubak
+<http://sourceforge.net/apps/trac/clustershell/wiki/ClubakCommand>`_
+feature we might even get a better summary::
 
-  $
-
-Changing the action is done with the **dbupdate** action::
-
-  $ sequencer dbupdate ping cmd action="/bin/bash -c 'ping -nq -c 1 %name > /dev/null  && echo Alive || echo Unreachable'"
-  $ sequencer dbshow
-  ruleset | name | types | filter |                                                                            action | depsfinder | dependson |      comments |
-  ---------------------------------------------------------------------------------------------------------------------------------------------------------------
-   ping |  cmd |   ALL |    ALL | /bin/bash -c 'ping -nq -c 1 %name > /dev/null  && echo Alive || echo Unreachable' |       NONE |      NONE | Ping anything |
-
-  $
-
-The execution now gives::
+  $ sequencer pping tx[1-255] [0-255].pool.ntp.org|clubak -c
+  ---------------
+  [0-255].pool.ntp.org#exotic@alien/cmd,tx[1-99,201-255]#exotic@alien/cmd (410)
+  ---------------
+   Alive
+  ---------------
+  tx[100-200]#exotic@alien/cmd (101)
+  ---------------
+   Unreachable
+  $ 
 
 
-  $ sequencer ping 192.168.1.[120-122,124] [0-3].pool.ntp.org
-  192.168.1.121#exotic@alien/cmd: Unreachable
-  192.168.1.124#exotic@alien/cmd: Unreachable
-  192.168.1.122#exotic@alien/cmd: Unreachable
-  192.168.1.120#exotic@alien/cmd: Unreachable
-  2.pool.ntp.org#exotic@alien/cmd: Unreachable
-  1.pool.ntp.org#exotic@alien/cmd: Unreachable
-  3.pool.ntp.org#exotic@alien/cmd: Unreachable
-  0.pool.ntp.org#exotic@alien/cmd: Unreachable
-  $
+For each component given to the sequencer, a *type* and a *category*
+is first guessed by a specific component called the *guesser*. Those
+informations are used for defining an order between different actions
+(more on that later). 
 
+Therefore, a component, from the sequencer point of view always has
+the following format::
 
+  name#type@category
 
+By default, the sequencer provides a basic guesser that returns
+*type=exotic* and *category=alien* for any component given.
+
+Finally, when an action is executed on a component, it might produce
+some output (on stdout and/or stderr). As we will see, a ruleset can
+contain several rules. Each rule defines an action. Therefore, in
+order to identify which action has produced a given output, the
+sequencer uses the following format::
+
+  name#type@category/rulename: output
+
+In our case, we only have a single rule in our ruleset 'pping'. This
+rule has been given the name 'cmd'. Hence the output shown above.
 
 
 
@@ -211,7 +264,6 @@ Puppet
 ~~~~~~
 Chief
 ~~~~~
-
 
 
 
