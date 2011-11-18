@@ -91,7 +91,7 @@ multiple pings in parallel::
 The first instruction **dbcreate** creates the sequencer table. This
 is where the engine stores its internal stuff. As you may guess,
 **dbshow** displays the sequencer table. The second instruction
-**dbadd** creates a new ruleset called 'ping'. For the moment,
+**dbadd** creates a new ruleset called 'pping'. For the moment,
 consider a ruleset as a simple command understood by the
 sequencer. The instruction **dbadd** requires various parameters::
 
