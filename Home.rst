@@ -19,34 +19,34 @@ others. If you are a packager for such a distribution, you may
 `contact <http://pv-bull.github.com/sequencer/index.html#contact>`_
 us.
 
-With easy_install (standard case for normal users)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+With easy_install (standard case for normal users): 
 
-Stable releases of the sequencer are best installed via pip or
-easy_install since dependencies will be taken into account.  We
-recommend using the latest stable version of the sequencer.
+    Stable releases of the sequencer are best installed via pip or
+    easy_install since dependencies will be taken into account.  We
+    recommend using the latest stable version of the sequencer.
+    
+    As root::
+    
+    # easy_install sequencer
+    
+    As a normal user::
+    
+    $ easy_install --user sequencer
 
-As root::
+Using the tarball (for packagers mostly):
 
-# easy_install sequencer
+  Alternatively, you may download the latest tarball from
+  https://github.com/pv-bull/sequencer/downloads
+  
+  Untar it::
+  
+  $ tar xvf sequencer-x.y.z.tar.gz -C /tmp
+  
+  Install it (as a normal user here)::
+  
+  $ cd /tmp/sequencer-x.y.z
+  $ python setup.py install --user
 
-As a normal user::
-
-$ easy_install --user sequencer
-
-Using the tarball (for packagers mostly)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Alternatively, you may download the latest tarball from
-https://github.com/pv-bull/sequencer/downloads
-
-Untar it::
-
-$ tar xvf sequencer-x.y.z.tar.gz -C /tmp
-
-Install it (as a normal user here)::
-
-$ cd /tmp/sequencer-x.y.z
-$ python setup.py install --user
 
 At that stage, you should have a new command called 'sequencer'[#]_. Check its version::
 
@@ -249,6 +249,7 @@ sequencer uses the following format::
 
 In our case, we only have a single rule in our ruleset 'pping'. This
 rule has been given the name 'cmd'. Hence the output shown above.
+
 
 
 
