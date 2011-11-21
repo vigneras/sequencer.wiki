@@ -5,7 +5,8 @@ Welcome to the sequencer wiki!
 Overview
 --------
 
-The sequencer is an open-source engine used by system administrators for the
+The `sequencer <http://pv-bull.github.com/sequencer/index.html>`_ is
+an open-source engine used by system administrators for the
 computation and execution of sequences of actions over hardware or
 software (for example powering on/off a whole cluster or a data-
 center).
@@ -48,7 +49,8 @@ us.
   $ python setup.py install --user
 
 
-At that stage, you should have a new command called 'sequencer'[#]_. Check its version::
+At that stage, you should have a new command called
+'sequencer'[#]_. Check its version::
 
   $ sequencer -V
   sequencer 1.6.1
@@ -71,6 +73,9 @@ Usage example: ping the world!
 ------------------------------
 
 *In the following, we consider the sequencer has been installed as a normal user, not as the root user.*
+
+Ruleset Creation
+~~~~~~~~~~~~~~~~
 
 The sequencer is an engine. It does not do anything by itself. It
 should therefore be configured properly.
@@ -106,6 +111,9 @@ action: 'ping -nq -c 1 %name'. Basically, we specify ping to be quiet
 (-q), to provide numerical output only (-n) and to send only 1
 ECHO_REQUEST (see ping(8) for details). The string '%name' will be
 replaced by the sequencer on execution.
+
+Ruleset Execution
+~~~~~~~~~~~~~~~~~
 
 With such a configuration, the sequencer now understand our 'pping'
 *ruleset* and list it as a *shortcut action*::
@@ -158,6 +166,9 @@ So we can use the shortcut 'pping' directly as in::
 The input of a shortcut is a component list: a space separated list of
 names containing a range expressed between brackets '[]'.
 
+Ruleset Update
+~~~~~~~~~~~~~~
+
 Before understanding the output, we will slightly modify our action:
 currently, ping is far too verbose for our purpose despite the quiet
 flag (-q). We just want to know who is alive and who is
@@ -169,7 +180,7 @@ we will use something a bit more complex like::
 
   /bin/bash -c 'ping -nq -c 1 %name > /dev/null  && echo Alive || echo Unreachable'
 
-By the way this will introduce how the sequencer can be modified using **dbupdate**::
+By the way this will introduce how a ruleset can be modified using **dbupdate**::
 
   $ sequencer dbupdate
   Usage: sequencer [options] dbupdate [--nodeps] ruleset_name rule_name <column1>=<value1> <column2>=<value2>...
@@ -209,10 +220,10 @@ Back to the execution we now have a much better output::
   1.pool.ntp.org#exotic@alien/cmd: Alive
   $ 
 
-
-Using ClusterShell `clubak
+With a big list of components, the output may well become
+unreadable. Using ClusterShell `clubak
 <http://sourceforge.net/apps/trac/clustershell/wiki/ClubakCommand>`_
-feature we might even get a better summary::
+feature we might still have something readable::
 
   $ sequencer pping tx[1-255] [0-255].pool.ntp.org|clubak -c
   ---------------
@@ -225,16 +236,39 @@ feature we might even get a better summary::
    Unreachable
   $ 
 
+Naming (guesser)
+~~~~~~~~~~~~~~~~
 
-For each component given to the sequencer, a *type* and a *category*
-is first guessed by a specific component called the *guesser*. Those
-informations are used for defining an order between different actions
-(more on that later). 
+You may wonder from where does this exotic@alien come from? In a big
+set of components, given a simple component name such as host234, it
+might not be easy to guess if the given component is a compute node, a
+lustre metadata server, a login node, or it if hosts an NFS server
+(daemon) or an Apache httpd server for example.
+
+By the way, the sequencer main purpose is to compute an order of
+execution between actions according to criteria attached to components
+such as hosts, switch, pdu/talim, disk arrays and so on. 
+
+Therefore, for each component given to the sequencer, a *type* and a
+*category* is first guessed by a specific component called the
+**guesser**. Those informations are used for defining an order between
+different actions (more on that later).
 
 Therefore, a component, from the sequencer point of view always has
 the following format::
 
   name#type@category
+
+Examples are:
+
+  host23#compute@node
+  tx23#login@computer
+  da34#sfa10k@disk_array
+  esw2-2#eth@switch
+  cc3#compute@rack
+  nfs1#nfsd@soft
+  
+
 
 By default, the sequencer provides a basic guesser that returns
 *type=exotic* and *category=alien* for any component given.
