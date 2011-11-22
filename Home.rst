@@ -6,7 +6,7 @@ Overview
 --------
 
 The `sequencer <http://pv-bull.github.com/sequencer/index.html>`_ is
-an open-source engine used by system administrators for the
+an open-source (GPLv3) engine used by system administrators for the
 computation and execution of sequences of actions over hardware or
 software (for example powering on/off a whole cluster or a data-
 center).
@@ -108,6 +108,7 @@ You may also remove the sequencer configuration directory:
 or if the sequencer has been installed system wide::
 
   # rm -rf /etc/sequencer
+
 
 Usage example: ``sequencer pings world``
 ----------------------------------------
@@ -551,7 +552,7 @@ and modify the copy::
 
   $ vi ~/.sequencer/config
 
-The packaged ``config`` is self-documented.
+The packaged ``config`` file is self-documented.
 
 
 Comparison with other products
