@@ -16,14 +16,14 @@ In this first example, we will define a new "command" (*ruleset* in
 the sequencer terminology as we will see later) that will perform
 multiple pings in parallel::
 
-  ```$ sequencer dbcreate
+  $ sequencer dbcreate
   $ sequencer dbadd pings cmd ALL ALL 'ping -nq -c 1 %name' NONE NONE 'Parallel Ping'
   $ sequencer dbshow
   ruleset | name | types | filter |              action | depsfinder | dependson |      comments |
   -------------------------------------------------------------------------------------------------
     pings |  cmd |   ALL |    ALL | ping -nq -c 1 %name |       NONE |      NONE | Parallel Ping |
 
-  $```
+  $
 
 The first instruction **dbcreate** creates the sequencer table. This
 is where the engine stores its internal stuff. As you may guess,
@@ -287,20 +287,20 @@ identifier per line.
 
 In our example, this script is very simple::
 
-  #!/bin/bash
-  if test $# -ne 1;then
-          echo "Usage: $(basename $0) id"
-          exit 1;
-  fi
-  id=$1
-  if test $id == "servers#fake@group"; then
-      echo -e "nfs1#server@host\nnfs2#server@host\nwww1#server@host\nwww2#server@host"
-  elif test $id == "clients#fake@group"; then
-      echo -e "login1#client@host\nlogin2#client@host\nlogin3#client@host\nlogin4#client@host"
-  elif test $id == "world#fake@group"; then
-      echo -e "servers#fake@group\nclients#fake@group"
-  else echo "Unknown id: $id" >&2
-  fi
+```#!/bin/bash
+if test $# -ne 1;then
+        echo "Usage: $(basename $0) id"
+        exit 1;
+fi
+id=$1
+if test $id == "servers#fake@group"; then
+    echo -e "nfs1#server@host\nnfs2#server@host\nwww1#server@host\nwww2#server@host"
+elif test $id == "clients#fake@group"; then
+    echo -e "login1#client@host\nlogin2#client@host\nlogin3#client@host\nlogin4#client@host"
+elif test $id == "world#fake@group"; then
+    echo -e "servers#fake@group\nclients#fake@group"
+else echo "Unknown id: $id" >&2
+fi```
 
 If the given ``id`` is either ``clients#fake@group`` or
 ``servers#fake@group`` the script outputs the related hosts one per
