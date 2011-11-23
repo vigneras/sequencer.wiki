@@ -407,5 +407,7 @@ Help
 
 [[pings.png|frame|width=400px|alt=Rules graph DOT representation of the pings ruleset]]
 
+[[http://www.flash-slideshow-maker.com/images/help_clip_image020.jpg]]
+
 
 Now, you may have a look to [[Advanced|Advanced Usage]].
