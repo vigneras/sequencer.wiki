@@ -374,8 +374,9 @@ Graphical representation of dependency rules: the *rules graph*
 
 It might not be easy to understand the dependencies between rules of a
 given ruleset when looking to the sequencer table. The sequencer can
-export a DOT format representation of the ``rules graph``. For
-example, the sequencer table for the ruleset ``pings`` is currently::
+export a [[DOT|http://en.wikipedia.org/wiki/DOT_language]] format
+representation of the ``rules graph``. For example, the sequencer
+table for the ruleset ``pings`` is currently::
 
   $ sequencer dbshow pings --columns=name,types,filter,depsfinder,dependson
    name |      types |               filter |        depsfinder | dependson |
@@ -407,8 +408,10 @@ The following graph should be displayed:
 Graphical representation of the execution: the *actions graph*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The sequencer can also produce a DOT graphical representation of the
-computed sequence of actions (called the *actions graph*)::
+The sequencer can also produce a
+[[DOT|http://en.wikipedia.org/wiki/DOT_language]] graphical
+representation of the computed sequence of actions (called the
+*actions graph*)::
 
   $ sequencer pings world#fake@group --actionsgraphto=/tmp/pings.ag.dot
   www2#server@host/cmd: Alive
