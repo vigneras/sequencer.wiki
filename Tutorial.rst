@@ -171,11 +171,11 @@ feature we might still have something readable::
 Naming (guesser)
 ~~~~~~~~~~~~~~~~
 
-You may wonder from where does this exotic@alien come from? In a big
-set of components, given a simple component name such as host234, it
-might not be easy to guess if the given component is a compute node, a
-lustre metadata server, a login node, or it if hosts an NFS server
-(daemon) or an Apache httpd server for example.
+You may wonder from where does this ``exotic@alien`` come from? In a
+big set of components, given a simple component name such as node234,
+it might not be easy to guess if the given component is a compute
+node, a lustre metadata server, a login node, or if it hosts an NFS
+server (daemon) or an Apache httpd server for example.
 
 By the way, the sequencer main purpose is to compute an order of
 execution between actions according to criteria attached to components
@@ -193,14 +193,14 @@ the following format::
 
 Example of names include:
 
-  * host23#compute@node: a compute node called 'host23' in a cluster
-  * tx23#login@computer: a login node called 'tx23' in a cluster
-  * da34#sfa10k@disk_array: a DDN SFA10K disk array called 'da34' in a cluster
-  * esw2-2#eth@switch: an ethernet switch called 'esw2-2'
-  * cc3#compute@rack: a rack of compute nodes called 'cc3'
-  * nfs1#nfsd@soft: the nfsd daemon that is running on host 'nfs1'
-  * www1#backup@vms: the backup virtual machine called 'www1'
-  * www#server@group: the group of servers called 'www'.
+  * ``host23#compute@node``: a compute node called 'host23' in a cluster
+  * ``tx23#login@computer``: a login node called 'tx23' in a cluster
+  * ``da34#sfa10k@disk_array``: a DDN SFA10K disk array called 'da34' in a cluster
+  * ``esw2-2#eth@switch``: an ethernet switch called 'esw2-2'
+  * ``cc3#compute@rack``: a rack of compute nodes called 'cc3'
+  * ``nfs1#nfsd@soft``: the nfsd daemon that is running on host 'nfs1'
+  * ``www1#backup@vms``: the backup virtual machine called 'www1'
+  * ``www#server@group``: the group of servers called 'www'.
 
 Of course the meaning of a given type and category is up to you. If
 you specify the type and the category of a component in the input
@@ -223,7 +223,7 @@ the ruleset. In most cases, you will probably implement your own
 guesser so it will fetch types and categories from any backend
 representing your cluster or data center. The backend might be a
 database, plain file, a process, or whatever you are confortable with
-(see [[Advanced|Advanced Usage]] for details on how to implement a
+(see [[Advanced Usage|Advanced]] for details on how to implement a
 guesser). For the moment however, we will explicitely specify types
 and categories where required.
 
