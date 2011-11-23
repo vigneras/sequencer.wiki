@@ -399,7 +399,7 @@ any DOT reader such as Graphviz::
 
   $ dot -T x11 /tmp/pings.rg.dot
 
-The following graph should be displayed::
+The following graph should be displayed:
 
 [[images/pings.rg.png|alt=Rules graph DOT representation of the ``pings`` ruleset]]
 
