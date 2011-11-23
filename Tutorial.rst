@@ -401,13 +401,11 @@ any DOT reader such as Graphviz::
 
 The following graph should be displayed:
 
-[[pings.rg.jpg]]
+[[images/pings.rg.jpg]]
 
 Help
 
 [[images/pings.rg.jpg|frame|width=400px|alt=Rules graph DOT representation of the pings ruleset]]
-
-[[http://www.flash-slideshow-maker.com/images/help_clip_image020.jpg]]
 
 
 Now, you may have a look to [[Advanced|Advanced Usage]].
