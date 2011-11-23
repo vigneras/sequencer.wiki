@@ -1,0 +1,40 @@
+#!/bin/bash
+# -*- coding: utf-8 -*-
+###############################################################################
+# Copyright (C) Bull S.A.S (2010, 2011)
+# Contributor: Pierre Vignéras <pierre.vigneras@bull.net>
+
+# This program is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 3 of the License, or
+# (at your option) any later version.
+
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+
+# You should have received a copy of the GNU General Public License along
+# with this program; if not, write to the Free Software Foundation, Inc.,
+# 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+###############################################################################
+
+# A simple depsfinder. See the sequencer tutorial for details:
+#
+# https://github.com/pv-bull/sequencer/wiki/Tutorial
+
+if test $# -ne 1;then
+        echo "Usage: $(basename $0) id"
+        exit 1;
+fi
+
+id=$1
+
+if test $id == "servers#fake@group"; then
+    echo -e "nfs1#server@host\nnfs2#server@host\nwww1#server@host\nwww2#server@host"
+elif test $id == "clients#fake@group"; then
+    echo -e "login1#client@host\nlogin2#client@host\nlogin3#client@host\nlogin4#client@host"
+elif test $id == "world#fake@group"; then
+    echo -e "servers#fake@group\nclients#fake@group"
+else echo "Unknown id: $id" >&2
+fi

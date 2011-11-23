@@ -222,11 +222,10 @@ let the framework guess what its type and category are before applying
 the ruleset. In most cases, you will probably implement your own
 guesser so it will fetch types and categories from any backend
 representing your cluster or data center. The backend might be a
-database, plain file, a process, or whatever you are confortable with.
-
-For the moment however, we will explicitely specify types and
-categories where required. We will see how a specific guesser should
-be implemented in `Use your own guesser`_.
+database, plain file, a process, or whatever you are confortable with
+(see [[Advanced|Advanced Usage]] for details on how to implement a
+guesser). For the moment however, we will explicitely specify types
+and categories where required.
 
 Finally, when an action is executed on a component, it might produce
 some output (on stdout and/or stderr). As we will see, a ruleset can
@@ -285,7 +284,8 @@ other components it depends on. In our case, this script is
 called, this script should output on its UNIX stdout one component
 identifier per line.
 
-In our example, this script is very simple::
+In our example, this script is very simple (and available
+[[here|examples/find_deps_for]])::
 
   #!/bin/bash
   if test $# -ne 1;then
@@ -313,6 +313,10 @@ configuration (with real hostnames for both ``clients`` and
 ``servers``) and save it as ``find_deps_for``::
 
  $ cat > ~/.local/bin/find_deps_for
+ <copy/past>
+
+or [[download|examples/find_deps_for]] the file into
+``~/.local/bin/find_deps_for``.
 
 Don't forget to change the executable bit::
 
@@ -367,3 +371,5 @@ With such a configuration, the execution gives::
   login2#client@host/cmd: Alive
   nfs1#server@host/cmd: Alive
   $
+
+Now, you may have a look to [[Advanced|Advanced Usage]].
