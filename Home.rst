@@ -1,5 +1,6 @@
 Welcome to the sequencer wiki!
 ==============================
+.. contents::
 .. sectnum::
 
 Overview
