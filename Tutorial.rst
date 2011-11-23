@@ -405,8 +405,8 @@ The following graph should be displayed:
 [[pings.rg.jpg|alt=Rules graph DOT representation of the pings ruleset]]
 
 
-Graphical representation of the execution: the *actions graph*
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Graphical representation of the execution: the *actions graph* and the *dependency graph*
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The sequencer can also produce a
 [[DOT|http://en.wikipedia.org/wiki/DOT_language]] graphical
@@ -437,16 +437,58 @@ The following graph should be displayed:
 [[pings.ag.jpg|alt=Actions graph DOT representation of the pings
 ruleset with the world#fake@group input list]]
 
-you might be suprised to see that neither ``world#fake@group``,
-``clients#fake@group``, nor ``servers#fake@group`` appears. The reason
-is that the sequencer is actually made of three distinct stages. In
-this tutorial, we have used the **chaining feature**: it chains all
-stages in one turn transparently. This mode of operation is called the
-**blackbox mode**: it hides most internal execution details and is
-very convenient for day to day use.
+As shown, despite our dependencies (``world#fake@group`` depends on
+both ``clients#fake@group`` and ``servers#fake@group`` for example),
+none appears in the final execution.
+
+The reason is that the sequencer is actually made of three distinct
+stages. In this tutorial, we have used the **chaining feature**: it
+chains all stages in one turn transparently. This mode of operation is
+called the **blackbox mode**: it hides most internal execution details
+and is very convenient for day to day use.
 
 Hovewer, the sequencer also provides an **incremental mode** of
 operation which is described in [[Advanced|Advanced Usage]].
 
+But to make it clear:
 
+* the first stage -- alias the **Dependency Graph Maker** -- computes
+  the dependency graph according to a given ruleset and a components
+  input list;
 
+* the second stage -- alias the **Instructions Sequence Maker** --
+  computes an instructions sequence from a dependency graph that may
+  have been computed by the first stage (but this is not mandatory);
+
+* the third stage -- alias the **Instructions Sequencer Executor** --
+  executes an instructions sequence that may have been computed by the
+  second stage (but this is also not required).
+
+The second stage may remove components that do not have any related
+actions. In our example, this is the case for components ``world``,
+``clients`` and ``servers``. The sequencer provides a way to export
+the dependency graph, that is the output of the first stage::
+
+  $ sequencer pings world#fake@group --depgraphto=/tmp/pings.dg.dot
+  login1#client@host/cmd: Alive
+  login3#client@host/cmd: Alive
+  login4#client@host/cmd: Alive
+  www2#server@host/cmd: Alive
+  login2#client@host/cmd: Alive
+  nfs2#server@host/cmd: Alive
+  www1#server@host/cmd: Alive
+  nfs1#server@host/cmd: Alive
+  $
+
+The file /tmp/pings.dg.dot is a valid DOT file that can be parsed by
+any DOT reader such as [[Graphviz|http://www.graphviz.org/]]::
+
+  $ dot -T x11 -Kdot pings.dg.dot
+
+*Note: we use the ``dot`` layout here. See ``dot (1)`` man page for
+details.*
+
+The following graph should be displayed:
+
+[[pings.dg.jpg|alt=Dependency graph DOT representation of the pings
+ruleset with the world#fake@group input list]]
