@@ -4,7 +4,7 @@ Advanced Usage
 .. contents::
 
 *In the following, we consider the sequencer has been installed as a
- normal user, not as the root user. See [[Installation]] for details.*
+normal user, not as the root user. See [[Installation]] for details.*
 
 Configuration File
 ------------------
