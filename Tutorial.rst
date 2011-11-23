@@ -405,7 +405,7 @@ The following graph should be displayed:
 
 Help
 
-[[pings.png|frame|width=400px|alt=Rules graph DOT representation of the pings ruleset]]
+[[images/pings.rg.jpg|frame|width=400px|alt=Rules graph DOT representation of the pings ruleset]]
 
 [[http://www.flash-slideshow-maker.com/images/help_clip_image020.jpg]]
 
