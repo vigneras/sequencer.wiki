@@ -369,7 +369,7 @@ With such a configuration, the execution gives::
   nfs1#server@host/cmd: Alive
   $
 
-Graphical representation of dependency rules: the ``rules graph``
+Graphical representation of dependency rules: the *rules graph*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 It might not be easy to understand the dependencies between rules of a
@@ -394,8 +394,8 @@ action:
   $ sequencer graphrules pings -o /tmp/pings.rg.dot
   $
 
-The file /tmp/pings.rg.dot is a valid dot file that can be parsed by
-any DOT reader such as Graphviz::
+The file /tmp/pings.rg.dot is a valid DOT file that can be parsed by
+any DOT reader such as [[Graphviz|http://www.graphviz.org/]]::
 
   $ dot -T x11 /tmp/pings.rg.dot
 
@@ -404,4 +404,46 @@ The following graph should be displayed:
 [[pings.rg.jpg|alt=Rules graph DOT representation of the pings ruleset]]
 
 
-Now, you may have a look to [[Advanced|Advanced Usage]].
+Graphical representation of the actions graph: the *actions graph*
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The sequencer can also produce a DOT graphical representation of the
+computed sequence of actions (called the *actions graph*)::
+
+  $ sequencer pings world#fake@group --actionsgraphto=/tmp/pings.ag.dot
+  www2#server@host/cmd: Alive
+  login2#client@host/cmd: Alive
+  login3#client@host/cmd: Alive
+  nfs2#server@host/cmd: Alive
+  nfs1#server@host/cmd: Alive
+  www1#server@host/cmd: Alive
+  login1#client@host/cmd: Alive
+  login4#client@host/cmd: Alive
+  $
+
+The file /tmp/pings.ag.dot is a valid DOT file that can be parsed by
+any DOT reader such as [[Graphviz|http://www.graphviz.org/]]::
+
+  $ dot -T x11 -Kneato pings.ag.dot
+
+*Note: we use the ``neato`` layout here. See ``dot (1)`` man page for
+details.*
+
+The following graph should be displayed:
+
+[[pings.ag.jpg|alt=Actions graph DOT representation of the pings
+ruleset with the world#fake@group input list]]
+
+you might be suprised to see that neither ``world#fake@group``,
+``clients#fake@group``, nor ``servers#fake@group`` appears. The reason
+is that the sequencer is actually made of three distinct stages. In
+this tutorial, we have used the **chaining feature**: it chains all
+stages in one turn transparently. This mode of operation is called the
+**blackbox mode**: it hides most internal execution details and is
+very convenient for day to day use.
+
+Hovewer, the sequencer also provides an **incremental mode** of
+operation which is described in [[Advanced|Advanced Usage]].
+
+
+
