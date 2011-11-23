@@ -16,14 +16,14 @@ In this first example, we will define a new "command" (*ruleset* in
 the sequencer terminology as we will see later) that will perform
 multiple pings in parallel::
 
-  $ sequencer dbcreate
+  ```$ sequencer dbcreate
   $ sequencer dbadd pings cmd ALL ALL 'ping -nq -c 1 %name' NONE NONE 'Parallel Ping'
   $ sequencer dbshow
   ruleset | name | types | filter |              action | depsfinder | dependson |      comments |
   -------------------------------------------------------------------------------------------------
     pings |  cmd |   ALL |    ALL | ping -nq -c 1 %name |       NONE |      NONE | Parallel Ping |
 
-  $
+  $```
 
 The first instruction **dbcreate** creates the sequencer table. This
 is where the engine stores its internal stuff. As you may guess,
