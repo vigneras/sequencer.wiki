@@ -448,7 +448,7 @@ called the **blackbox mode**: it hides most internal execution details
 and is very convenient for day to day use.
 
 Hovewer, the sequencer also provides an **incremental mode** of
-operation which is described in [[Advanced|Advanced Usage]].
+operation which is described in [[Advanced Usage|Advanced]].
 
 But to make it clear:
 
