@@ -401,7 +401,7 @@ any DOT reader such as Graphviz::
 
 The following graph should be displayed::
 
-[[images/pings.rg.svg|alt=Rules graph DOT representation of the ``pings`` ruleset]]
+[[images/pings.rg.png|alt=Rules graph DOT representation of the ``pings`` ruleset]]
 
 
 
