@@ -1,6 +1,9 @@
 Installation, setup and uninstallation
 --------------------------------------
 
+.. contents::
+.. sectnum::
+
 Currently, the sequencer is not part of any distribution repository:
 neither RedHat/Fedora nor Debian/Ubuntu nor Gentoo/Sabayon nor any
 others. If you are a packager for such a distribution, you may

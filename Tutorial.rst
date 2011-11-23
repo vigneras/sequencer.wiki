@@ -1,6 +1,10 @@
 Usage example: ``sequencer pings world``
 ----------------------------------------
 
+.. contents::
+.. sectnum::
+
+
 *In the following, we consider the sequencer has been installed as a normal user, not as the root user.*
 
 Ruleset creation
