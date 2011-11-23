@@ -5,7 +5,8 @@ Usage example: ``sequencer pings world``
 .. sectnum::
 
 
-*In the following, we consider the sequencer has been installed as a normal user, not as the root user.*
+*In the following, we consider the sequencer has been installed as a
+ normal user, not as the root user. See [[Installation]] for details.*
 
 Ruleset creation
 ~~~~~~~~~~~~~~~~

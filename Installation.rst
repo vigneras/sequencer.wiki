@@ -82,6 +82,9 @@ The sequencer API documentation is available using the standard pydoc command::
 
   $ pydoc sequencer
 
+Then you may try the [[Tutorial]] to grasp what the sequencer can do
+for you.
+
 Uninstall
 ~~~~~~~~~
 
