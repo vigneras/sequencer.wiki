@@ -1,6 +1,6 @@
 Welcome to the sequencer wiki!
 ==============================
-.. contents::
+.. sectnum::
 
 Overview
 --------
@@ -506,6 +506,10 @@ will implement your own business logic.
 *Note: the guesser API documentation is available through pydoc*::
 
   pydoc sequencer.guesser
+
+As an example, consider the following implementation:
+
+
 
 Second step: configure the sequencer
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

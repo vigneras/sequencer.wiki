@@ -1,8 +1,8 @@
 Table of contents
 =================
 
-* [[Overview]]
+* [[Home]]
 * [[Installation]]
-* [[Tutorial]]
-* [[Advanced Usage]]
+* [[Tutorial|Tutorial: ping the world!]]
+* [[Advanced|Advanced Usage]]
 * [[Misc]]
