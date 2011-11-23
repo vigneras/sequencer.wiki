@@ -369,4 +369,40 @@ With such a configuration, the execution gives::
   nfs1#server@host/cmd: Alive
   $
 
+Graphical representation of dependency rules: the ``rules graph``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+It might not be easy to understand the dependencies between rules of a
+given ruleset when looking to the sequencer table. The sequencer can
+export a DOT format representation of the ``rules graph``. For
+example, the sequencer table for the ruleset ``pings`` is currently::
+
+  $ sequencer dbshow pings --columns=name,types,filter,depsfinder,dependson
+   name |      types |               filter |        depsfinder | dependson |
+  ----------------------------------------------------------------------------
+    cmd |        ALL | %id !~ .*fake@group$ |              NONE |      NONE |
+  group | fake@group |                  ALL | find_deps_for %id | cmd,group |
+
+  $
+
+*Notice how we explicitely defined the list of columns we want to
+display.*
+
+The rules graph can be generated using the ``graphrules`` sequencer
+action:
+
+  $ sequencer graphrules pings -o /tmp/pings.rg.dot
+  $
+
+The file /tmp/pings.rg.dot is a valid dot file that can be parsed by
+any DOT reader such as Graphviz::
+
+  $ dot -T x11 /tmp/pings.rg.dot
+
+The following graph should be displayed::
+
+[[images/pings.rg.svg|alt=Rules graph DOT representation of the ``pings`` ruleset]]
+
+
+
 Now, you may have a look to [[Advanced|Advanced Usage]].
