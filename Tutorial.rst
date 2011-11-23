@@ -401,7 +401,7 @@ any DOT reader such as Graphviz::
 
 The following graph should be displayed:
 
-[[pings.png]]
+[[pings.rg.jpg]]
 
 Help
 
