@@ -3,6 +3,6 @@ Table of contents
 
 * [[Home]]
 * [[Installation]]
-* [[Tutorial|Tutorial: ping the world!]]
-* [[Advanced|Advanced Usage]]
+* [[Tutorial: ping the world!|Tutorial]]
+* [[Advanced Usage|Advanced]]
 * [[Misc]]
