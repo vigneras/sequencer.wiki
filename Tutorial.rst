@@ -404,7 +404,7 @@ The following graph should be displayed:
 [[pings.rg.jpg|alt=Rules graph DOT representation of the pings ruleset]]
 
 
-Graphical representation of the actions graph: the *actions graph*
+Graphical representation of the execution: the *actions graph*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The sequencer can also produce a DOT graphical representation of the
