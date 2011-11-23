@@ -111,3 +111,56 @@ sequencer::
   $ export PYTHONPATH=$PYTHONPATH:~/.local/dev/my_guesser_impl_dir
   $ sequencer ...
 
+Reporting
+---------
+
+See option '--report' in
+sequencer man pages ``seqexec (1)`` and ``chain (1)``.
+
+Chaining
+--------
+
+See ``chain (1)`` man page for details.
+
+Incremental mode
+----------------
+
+The incremental mode is best used when you need to validate a critical
+script before being pushed to production. A typical example is an
+Emergency Power Off (EPO) script.
+
+Workflow suggestion:
+
+# Create rules: ``dbadd``, ``dbshow``, ``dbupdate``, ``dbremove``
+  - define your actions according to component types and categories
+  - define depsfinder and adapt ``dependson`` column accordingly
+  - optionnaly `implement a guesser`_
+
+# Create dependency graph: ``depmake``
+  - check the output by hand if the graph is small
+  - optionnaly, generate a DOT representation of the dependency graph: ``--depgraphto``
+  - modify rules
+  - optionnaly, modify the dependency graph output by hands
+
+# Create the instructions sequence: ``seqmake``
+
+# Simulate the execution of the instructions sequence: ``seqexec --doexec=n``
+  - Use reporting to check various paramaters: number of components,
+    components that should be filtered in, or filtered out, ...: ``--report=model``
+  - optionnaly, generate a DOT representation of the actions graph: ``--actionsgraphto``
+  - optionnaly, modify the instructions sequence by hand
+
+# Push to production the script: ``seqexec``
+  - optionnaly, generate a report: ``--report=all``
+  - optionnaly, generate statistics: ``--dostats=y``
+  - optionnaly, ask for progress report: ``--progress=10``
+  - optionnaly, specify the maximum number of parallel actions: ``--fanout 200``
+
+
+Dealing with failures
+----------------------
+
+See option ``--Force`` in ``chain (1)`` and ``depmake (1)`` and
+``seqexec (1)`` man pages.
+
+

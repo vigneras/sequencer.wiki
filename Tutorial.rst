@@ -492,3 +492,6 @@ The following graph should be displayed:
 
 [[pings.dg.jpg|alt=Dependency graph DOT representation of the pings
 ruleset with the world#fake@group input list]]
+
+And here, we clearly see our components ``world``, ``clients`` and
+``servers`` with their related dependencies as expected.
