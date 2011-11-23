@@ -401,6 +401,8 @@ any DOT reader such as Graphviz::
 
 The following graph should be displayed:
 
+[![Image](pings-rg.png)](http://www.google.com "Description")
+
 [[pings-rg.png|height=300px|width=400px|alt=Rules graph DOT representation of the ``pings`` ruleset]]
 
 
