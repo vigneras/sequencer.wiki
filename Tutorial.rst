@@ -248,7 +248,7 @@ three distincts groups:
 
 * ``clients``: representing clients hosts;
 * ``servers``: representing server hosts;
-* ``world``: all hosts
+* ``world``: all (known) hosts
 
 By the way, we will define the group ``world`` as made of groups ``clients``
 and ``servers``. The objective is to allow the following instructions::
@@ -276,7 +276,7 @@ The output of ``dbshow`` is too wide, so we limit the length of the ``action`` c
   $
 
 As shown, the new rule will only be applied on component with the
-following form: ``fake@group``. It has no action. However, it has a
+following form: ``name#fake@group``. It has no action. However, it has a
 *depsfinder*: it is a script that tells for a given component which
 other components it depends on. In our case, this script is
 ``find_deps_for`` and it takes only one parameter: a component
@@ -308,15 +308,12 @@ line. If ``id`` is ``world#fake@group``, this script outputs
 ``clients#fake@group`` and ``servers#fake@group`` (otherwise, it exits
 with an error message).
 
-Create a file with the content above, adapt it to your own
-configuration (with real hostnames for both ``clients`` and
-``servers``) and save it as ``find_deps_for``::
+Create a file with the [[content above|examples/find_deps_for]], adapt
+it to your own configuration (with real hostnames for both ``clients``
+and ``servers``) and save it as ``find_deps_for``::
 
  $ cat > ~/.local/bin/find_deps_for
  <copy/past>
-
-or [[download|examples/find_deps_for]] the file into
-``~/.local/bin/find_deps_for``.
 
 Don't forget to change the executable bit::
 
