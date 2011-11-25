@@ -2,16 +2,17 @@ Frequently Asked Questions
 ==========================
 
 .. contents::
+.. secnums::
 
 Comparison with other products
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+------------------------------
 
 If you have any good knowledge in those technologies, please feel free
 to `correct us
 <http://pv-bull.github.com/sequencer/index.html#contact>`_.
 
 Func, Fabric and Capistrano
----------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 As far as we know, none of those products support dependencies between
 components.
@@ -77,7 +78,7 @@ very different ways.
 
 
 Puppet
-------
+~~~~~~
 
 Puppets focuses on configuration, the sequencer focuses on actions.
 There is no "state" concept in the sequencer. Puppet applies a
