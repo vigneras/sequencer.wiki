@@ -3,28 +3,15 @@ Welcome to the sequencer wiki!
 
 .. contents::
 
-Overview
---------
 
-The `sequencer <http://pv-bull.github.com/sequencer/index.html>`_ is
-an open-source (GPLv3) engine used by system administrators for the
-computation and execution of sequences of actions over hardware or
-software (for example powering on/off a whole cluster or a data-
-center).
+On this wiki, you will find various materials about the `sequencer
+<http://pv-bull.github.com/sequencer/index.html>`_.
 
+If your are new here, start reading the installation_ section, move on
+to the tutorial_. End your tour with the `advanced`_ section.
 
-Comparison with other products
--------------------------------
-Capistrano
-~~~~~~~~~~
-Fabric
-~~~~~~
-Func
-~~~~
-Puppet
-~~~~~~
-Chief
-~~~~~
+For any questions, `contact us <http://pv-bull.github.com/sequencer/index.html#contact>`_
+
 
 
 
