@@ -58,8 +58,8 @@ category of each component names in the input list unless your ruleset
 does not use type and categorie at all. This might be cumbersome. The
 solution is to use your own guesser. This is a two steps process:
 
-1. implement the ``get_guesser(param)`` function
-2. tells the sequencer to use your guesser
+#. implement the ``get_guesser(param)`` function
+#. tells the sequencer to use your guesser
 
 
 First step: guesser implementation
@@ -81,13 +81,13 @@ implement your own business logic.
   $ pydoc sequencer.guesser
 
 A trivial implementation is available
-[[here|examples/myguesser.py]]. When one name in the input list is
+[[here|rulesets/pings-example/myguesser.py]]. When one name in the input list is
 just ``world``, ``clients`` or ``servers``, it expands it to
 ``world#fake@group``, ``clients#fake@group`` and
 ``servers#fake@group`` respectively. To test our guesser
 implementation, do the following.
 
-# Download the guesser [[example|examples/myguesser.py]] and store it somewhere, say in ``/tmp``
+# Download the guesser [[example|rulesets/pings-example/myguesser.py]] and store it somewhere, say in ``/tmp``
 # Test with the guesser script using our implementation::
 
   $ PYTHONPATH=/tmp guesser --module=myguesser world clients servers host[1-3]

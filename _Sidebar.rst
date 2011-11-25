@@ -7,3 +7,5 @@ Table of contents
 * [[Tutorial: ping the world!|Tutorial]]
 * [[Advanced Usage|Advanced]]
 * [[Publications]]
+* [[Contribute]]
+* [[Getting Help|Help]]

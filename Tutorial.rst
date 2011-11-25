@@ -285,7 +285,7 @@ called, this script should output on its UNIX stdout one component
 identifier per line.
 
 In our example, this script is very simple (and available
-[[here|examples/find_deps_for]])::
+[[here|rulesets/pings-example/find_deps_for]])::
 
   #!/bin/bash
   if test $# -ne 1;then
@@ -308,7 +308,7 @@ line. If ``id`` is ``world#fake@group``, this script outputs
 ``clients#fake@group`` and ``servers#fake@group`` (otherwise, it exits
 with an error message).
 
-Create a file with the [[content above|examples/find_deps_for]], adapt
+Create a file with the [[content above|rulesets/pings-example/find_deps_for]], adapt
 it to your own configuration (with real hostnames for both ``clients``
 and ``servers``) and save it as ``find_deps_for``::
 
