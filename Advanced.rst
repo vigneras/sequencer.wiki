@@ -32,6 +32,23 @@ and modify the copy::
 
 The packaged ``config`` file is self-documented.
 
+Executing action remotely (ssh)
+-------------------------------
+
+By default, the sequencer execute actions locally. If the command
+specified in the column action should be executed remotely, prefix it
+by the symbol '@'. For example::
+
+  $ sequencer dbadd uname cmd ALL ALL '@uname -a' NONE NONE 'Remote execution of uname'
+  $ sequencer  dbshow uname
+  ruleset | name | types | filter |    action | depsfinder | dependson |                  comments |
+  ---------------------------------------------------------------------------------------------------
+    uname |  cmd |   ALL |    ALL | @uname -a |       NONE |      NONE | Remote execution of uname |
+  $ sequencer uname localhost phobos
+  phobos#exotic@alien/cmd: [node=phobos] Linux phobos 2.6.36-gentoo-r8 #4 SMP PREEMPT Sat Sep 24 20:20:05 CEST 2011 i686 Intel(R) Atom(TM) CPU D510 @ 1.66GHz GenuineIntel GNU/Linux
+  localhost#exotic@alien/cmd: [node=localhost] Linux gaia 2.6.32-gentoo-r7 #2 SMP PREEMPT Fri Sep 30 20:43:03 CEST 2011 i686 Genuine Intel(R) CPU T2400 @ 1.83GHz GenuineIntel GNU/Linux
+  $
+
 
 Implement a guesser
 -------------------
@@ -117,8 +134,19 @@ Reporting
 See option '--report' in
 sequencer man pages ``seqexec (1)`` and ``chain (1)``.
 
-Chaining
---------
+Chaining: blackbox mode
+-----------------------
+
+Chaining means executing all three stages transparently. This is also
+known as the **blackbox mode** in opposition to the **`incremental
+mode`_**. Chaining is roughly equivalent to the piping of all
+stages. For example::
+
+  $ sequencer test foo bar
+
+is roughly equivalent to::
+
+  $ sequencer depmake test foo bar | sequencer seqmake | sequencer seqexec
 
 See ``chain (1)`` man page for details.
 
