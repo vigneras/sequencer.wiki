@@ -1,6 +1,3 @@
-Rulesets
-=====================
-
 .. contents::
 .. sectnums::
 
