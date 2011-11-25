@@ -6,7 +6,7 @@ There are several ways in which contributions can be done:
 
   - [[configure|Advanced#wiki-configuration-file]] it to your own needs
 
-  - send us `feedbacks <http://pv-bull.github.com/sequencer/index.html#contact>'_;
+  - send us `feedbacks <http://pv-bull.github.com/sequencer/index.html#contact>`_;
 
   - optionnaly create an `issue <https://github.com/pv-bull/sequencer/issues>`_.
 
