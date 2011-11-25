@@ -28,7 +28,7 @@ How to use it:
 * download the [[depsfinder|rulesets/pings-example/find_deps_for]] and save it somewhere (say: ``~/.local/bin/``)
 * download the ``ping`` [[ruleset|rulesets/pings-example/ping.rs]] and save it in ``~/.sequencer/``
 
-Edit the configuration file ``~/.sequencer/config`` and change it so
+Edit the [[configuration file|Advanced#wiki-configuration-file]] ``~/.sequencer/config`` and change it so
 the new guesser is taken into account. Change the line::
 
   guesser.module.name = sequencer.guesser
