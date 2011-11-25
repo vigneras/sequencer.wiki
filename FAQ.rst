@@ -8,7 +8,7 @@ Comparison with other products
 
 If you have any good knowledge in those technologies, please feel free
 to `correct us
-http://pv-bull.github.com/sequencer/index.html#contact`_.
+<http://pv-bull.github.com/sequencer/index.html#contact>`_.
 
 Func, Fabric and Capistrano
 ---------------------------
