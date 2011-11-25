@@ -2,7 +2,7 @@
 .. sectnums::
 
 This page is dedicated to user rulesets. If you want to contribute
-your own rulesets, create a directory in the wiki under ``rulesets:``
+your own rulesets, create a directory in the wiki under ``rulesets/``
 containing:
 
 * your ruleset file which is normally in <confdir>/<rulesetname>.rs;
