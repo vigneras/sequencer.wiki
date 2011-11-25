@@ -1,4 +1,4 @@
-On this wiki, you will find various materials about the `sequencer
+On this wiki, you will find various materials about the `Sequencer
 <http://pv-bull.github.com/sequencer/index.html>`_.
 
 If your are new here, start reading the [[Installation]] section, move on
