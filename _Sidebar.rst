@@ -8,4 +8,5 @@ Table of contents
 * [[Advanced Usage|Advanced]]
 * [[Publications]]
 * [[Contribute]]
+* [[Rulesets]]
 * [[Getting Help|Help]]
