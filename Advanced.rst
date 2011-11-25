@@ -87,9 +87,7 @@ just ``world``, ``clients`` or ``servers``, it expands it to
 ``servers#fake@group`` respectively. To test our guesser
 implementation, do the following.
 
-# [[Download|examples/myguesser]] and store it somewhere, say in
-  ``/tmp``
-
+# Download the guesser [[example|examples/myguesser]] and store it somewhere, say in ``/tmp``
 # Test with the guesser script using our implementation::
 
   $ PYTHONPATH=/tmp guesser --module=myguesser world clients servers host[1-3]

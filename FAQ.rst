@@ -25,7 +25,7 @@ From the Capistrano getting started `link
 defining a new task is quite similar to the sequencer way. A file
 should be written with informations about what the task is supposed to
 do, and on which host it should be applied to. Compare the "Simple
-Example" with sequencer's equivalent (using host ``phobos`` instead
+Example" with sequencer's equivalent (using host ``phobos`` instead of
 ``www.capify.org``)::
 
   $ sequencer dbadd search_libs cmd ALL '%id =~ phobos' '@ls -x1 /usr/lib | grep -i xml' NONE NONE "Capistrano Simple Example Equivalent"
@@ -97,14 +97,12 @@ is not the case in Puppet (but it is in Chef).
 
 From a technical point of view, puppet and chef relies on a
 client-server paradigm: in particular a daemon is running on each
-node, and on the master.
-
-There is no such things with the sequencer which is a script. Actions
-launched by the sequencer may require the client/server paradigm
-(IPMI, SSH), but this is not a requirement of the sequencer engine
-itself. By the way, since they use slave daemons on nodes, it seems
-difficult at first glance to use Puppet or Chef for powering on/off
-components. When the given node is powered off, the puppet master has
-no way to check the configuration status of the given node (it cannot
-contact the slave).
+node, and on the master. There is no such things with the sequencer
+which is a script. Actions launched by the sequencer may require the
+client/server paradigm (IPMI, SSH), but this is not a requirement of
+the sequencer engine itself. By the way, since they use slave daemons
+on nodes, it seems difficult at first glance to use Puppet or Chef for
+powering on/off components. When the given node is powered off, the
+puppet master has no way to check the configuration status of the
+given node (it cannot contact the slave).
 
