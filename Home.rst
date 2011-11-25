@@ -1,9 +1,3 @@
-Welcome to the sequencer wiki!
-==============================
-
-.. contents::
-
-
 On this wiki, you will find various materials about the `sequencer
 <http://pv-bull.github.com/sequencer/index.html>`_.
 
