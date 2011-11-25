@@ -25,7 +25,7 @@ Find in ``rulesets/pings-example/`` the files relevant to the
 How to use it:
 
 * download the [[guesser|rulesets/pings-example/myguesser.py]] and save it somewhere (say: ``~/.local/dev/``)
-* download the [[depsfinder|rulesets/pings-example/finds_dep_for]] and save it somewhere (say: ``~/.local/bin/``)
+* download the [[depsfinder|rulesets/pings-example/find_deps_for]] and save it somewhere (say: ``~/.local/bin/``)
 * download the ``ping`` [[ruleset|rulesets/pings-example/ping.rs]] and save it in ``~/.sequencer/``
 
 Edit the configuration file ``~/.sequencer/config`` and change it so
