@@ -57,7 +57,11 @@ Check the ruleset checksum::
 *Note that the ruleset has been renamed into ``ping`` instead of
 ``pings``. In the tutorial we want to distinguish between the action
 name (``ping``) and the ruleset name (``pings``) in order to prevent
-confusion.*
+confusion. At this stage, this is no more required.*
+
+Execute::
+
+ $ sequencer ping <host> <group>
 
 
 
