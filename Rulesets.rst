@@ -20,7 +20,7 @@ Parallel pings example
 =====================
 
 Find in ``rulesets/pings-example/`` the files relevant to the
-``pings`` ruleset of the tutorial. How to use it:
+``pings`` ruleset of the [[tutorial]]. How to use it:
 
 * download the guesser: [[rulesets/pings-example/myguesser.py]] and save it somewhere (say: ``~/.local/dev/``)
 * download the depsfinder: [[rulesets/pings-example/finds_dep_for]] and save it somewhere (say: ``~/.local/bin/``)
