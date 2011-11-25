@@ -10,7 +10,7 @@ There are several ways in which contributions can be done:
 
   - optionnaly create an `issue <https://github.com/pv-bull/sequencer/issues>`_.
 
-* Upload your own ruleset: fill the wiki with your own setup.
+* Upload your [[own ruleset|Rulesets]] and fill the wiki with your own setup.
 
 * Contribute to the sequencer code. There are two ways to do this:
 
