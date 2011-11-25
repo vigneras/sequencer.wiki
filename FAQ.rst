@@ -2,7 +2,7 @@ Frequently Asked Questions
 ==========================
 
 .. contents::
-.. secnums::
+.. sectnum::
 
 Comparison with other products
 ------------------------------
