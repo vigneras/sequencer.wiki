@@ -136,9 +136,10 @@ Chaining: blackbox mode
 -----------------------
 
 Chaining means executing all three stages transparently. This is also
-known as the **blackbox mode** in opposition to the **`incremental
-mode`_**. Chaining is roughly equivalent to the piping of all
-stages. For example::
+known as the **blackbox mode** in opposition to the **`incremental mode`_**.
+
+Chaining is roughly equivalent to the piping of all stages. For
+example::
 
   $ sequencer test foo bar
 
