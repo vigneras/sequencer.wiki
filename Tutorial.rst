@@ -495,3 +495,10 @@ ruleset with the world#fake@group input list]]
 
 And here, we clearly see our components ``world``, ``clients`` and
 ``servers`` with their related dependencies as expected.
+
+
+At that stage, you may have a basic idea of what the sequencer can do
+for you (if this is not the case, please let us know: `contact us
+<http://pv-bull.github.com/sequencer/index.html#contact>`_).
+
+You might move forward to the [[Advanced Usage|Advanced]] section.
