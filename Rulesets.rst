@@ -20,11 +20,13 @@ Parallel pings example
 =====================
 
 Find in ``rulesets/pings-example/`` the files relevant to the
-``pings`` ruleset of the [[tutorial]]. How to use it:
+``pings`` ruleset of the [[tutorial]].
 
-* download the guesser: [[rulesets/pings-example/myguesser.py]] and save it somewhere (say: ``~/.local/dev/``)
-* download the depsfinder: [[rulesets/pings-example/finds_dep_for]] and save it somewhere (say: ``~/.local/bin/``)
-* download the ``ping`` ruleset: [[rulesets/pings-example/ping.rs]] and save it in ``~/.sequencer/``
+How to use it:
+
+* download the [[guesser|rulesets/pings-example/myguesser.py]] and save it somewhere (say: ``~/.local/dev/``)
+* download the [[depsfinder|rulesets/pings-example/finds_dep_for]] and save it somewhere (say: ``~/.local/bin/``)
+* download the ``ping`` [[ruleset|rulesets/pings-example/ping.rs]] and save it in ``~/.sequencer/``
 
 Edit the configuration file ``~/.sequencer/config`` and change it so
 the new guesser is taken into account. Change the line::
