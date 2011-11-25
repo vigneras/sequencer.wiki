@@ -1,9 +1,13 @@
 There are several ways in which contributions can be done:
 
-* Testing and feedbacks: [[install|Installation]] the software, test
-it, configure it to your own needs and send us `feedbacks
-<http://pv-bull.github.com/sequencer/index.html#contact>'_. You might
-even create an `issue <https://github.com/pv-bull/sequencer/issues>`_.
+* Testing and feedbacks:
+  - [[install|Installation]] the software,
+  - [[configure|Advanced#wiki-configuration-file]] it to your own
+needs
+  - send us `feedbacks
+<http://pv-bull.github.com/sequencer/index.html#contact>'_;
+  - optionnaly create an `issue
+    <https://github.com/pv-bull/sequencer/issues>`_.
 
 * Upload your own ruleset: fill the wiki with your own setup.
 
