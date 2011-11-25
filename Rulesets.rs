@@ -1,3 +1,9 @@
+Rulesets
+=====================
+
+.. contents::
+.. sectnums::
+
 This page is dedicated to user rulesets. If you want to contribute
 your own rulesets, create a directory in the wiki under ``rulesets:``
 containing:
