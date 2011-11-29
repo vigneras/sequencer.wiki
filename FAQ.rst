@@ -11,7 +11,7 @@ How to find the sequencer URL
 Of course, googling `sequencer
 <http://www.google.com/search?q=sequencer>`_ does not lead to this
 project. However googling `sequencer bull
-<http://www.google.com/search?q=sequencer>`_ directly links to the
+<http://www.google.com/search?q=sequencer+bull>`_ directly links to the
 github sequencer page. Therefore, remember that the sequencer project
 is supported by the `Bull <http://www.bull.com/>`_ company.
 
