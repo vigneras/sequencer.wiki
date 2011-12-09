@@ -86,13 +86,13 @@ unloaded. Doing so might seem an easy task: just do::
   $ sudo modprobe -r <module_name>
 
 Unfortunately, this will only remove the said module (and all its
-dependencies) if it is currently unused and a leaf in the graph of
-modules dependencies. In such a situation I am tired removing each
-module one after the other before reaching a point where the original
-module can be removed. This is a situation where the sequencer can be
-used: you have a graph of dependencies between components (here:
-loadable kernel module alias lkm) and you want to execute an action
-(rmmod) on each such module in a given order.
+dependencies) if it is currently unused **and** if it is a leaf in the
+graph of modules dependencies. In such a situation I am tired removing
+each module one after the other before reaching a point where the
+original module can be removed. This is a situation where the
+sequencer can be used: you have a graph of dependencies between
+components (here: loadable kernel module alias lkm) and you want to
+execute an action (rmmod) on each such module in a given order.
 
 Let's start by loading all possible modules into the current kernel so
 we will have a big set of module to unload (this is not required
@@ -119,8 +119,8 @@ allow the removal of a group of modules such as::
 
 For that purpose we need:
 
-* depsfinder for module groups: [find_loaded_lkms|rulesets/lkm-example/find_loaded_lkms]
-* depsfinder for single module: [fink_lkm_using|rulesets/lkm-example/find_loaded_lkms]
+* depsfinder for module groups: [find_loaded_lkms|rulesets/rmmod/find_loaded_lkms]
+* depsfinder for single module: [fink_lkm_using|rulesets/rmmod/find_loaded_lkms]
 
 Download both files and copy them into ~/.sequencer/depsfinder
 
