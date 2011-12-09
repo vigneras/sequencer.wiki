@@ -120,7 +120,7 @@ allow the removal of a group of modules such as::
 For that purpose we need:
 
 * depsfinder for module groups: [[find_loaded_lkms|rulesets/rmmod/find_loaded_lkms]]
-* depsfinder for single module: [[fink_lkm_using|rulesets/rmmod/find_loaded_lkms]]
+* depsfinder for single module: [[fink_lkm_using|rulesets/rmmod/find_lkm_using]]
 
 Download both files and copy them into ~/.sequencer/depsfinder
 
@@ -167,8 +167,15 @@ Add in that file other modules you consider as 'not-to-be-removed'::
 Finally, create the rules::
 
   $ sequencer dbadd rmmod all group@lkm '%id =~ ^.*#group@lkm$' NONE 'find_loaded_lkms %name'  single 'Remove group of modules'
-  $ sequencer dbadd rmmod single ko@lkm "bash -c \"! grep %name $HOME/.sequencer/filter/used_modules\"" 'sudo /sbin/rmmod %name' single 'Remove a module after all its dependencies'
+  $ sequencer dbadd rmmod single ko@lkm "bash -c \"! grep %name $HOME/.sequencer/filter/used_modules\"" 'sudo /sbin/rmmod %name' 'find_lkm_using %name' single 'Remove a module after all its dependencies'
 
 Note that we use ``sudo /sbin/rmmod`` to remove individual modules.
 
-So dbshow should give:
+So dbshow should give::
+
+  $ sequencer dbshow rmmod
+  ruleset |   name |     types |                                                             filter |                 action |             depsfinder | dependson |                                   comments |
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    rmmod |    all | group@lkm |                                              %id =~ ^.*#group@lkm$ |                   NONE | find_loaded_lkms %name |    single |                    Remove group of modules |
+    rmmod | single |    ko@lkm | bash -c "! grep %name /home/pierre/.sequencer/filter/used_modules" | sudo /sbin/rmmod %name |   find_lkm_using %name |    single | Remove a module after all its dependencies |
+
