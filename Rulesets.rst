@@ -251,3 +251,6 @@ Finally, compare the number of modules before and after the execution of the
   $ lsmod |wc -l
   55
   $
+
+All those errors are fine and taking into account by the sequencer. If
+you are curious, execute with the ``--report=all`` option.
