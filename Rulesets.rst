@@ -179,3 +179,75 @@ So dbshow should give::
     rmmod |    all | group@lkm |                                              %id =~ ^.*#group@lkm$ |                   NONE | find_loaded_lkms %name |    single |                    Remove group of modules |
     rmmod | single |    ko@lkm | bash -c "! grep %name /home/pierre/.sequencer/filter/used_modules" | sudo /sbin/rmmod %name |   find_lkm_using %name |    single | Remove a module after all its dependencies |
 
+Checksumming cannot be used here because the filter actually depends
+on your home directory... We might have used a script file for
+grepping instead of hardcoding here how we filter out components.
+
+So now, check first on a small group of devices such as 'sound'::
+
+  $ sequencer  rmmod sound#group@lkm --report model --doexec=no --actionsgraphto=/tmp/rmmod-sound.dot
+
+Use ``dot`` command to viusalize the dependency graph::
+
+  $ dot -T x11 -K circo /tmp/rmmod-sound.dot
+
+You should see something like this:
+
+[[rmmod-sound.jpg|alt=Actions graph DOT representation of the rmmod
+ruleset with the sound#group@lkm]]
+
+Executing should be as simple as::
+
+ $ sequencer  rmmod sound#group@lkm
+
+Finally, compare the number of modules before and after the execution of the
+``rmmod`` ruleset on the ``all#group@lkm`` component::
+
+  $ lsmod |wc -l
+  1583
+  $ sequencer  rmmod all#group@lkm
+  WARNING - video#ko@lkm/single: ERROR: Module video is in use by i915
+  WARNING - crc32c#ko@lkm/single: ERROR: Module crc32c is in use
+  ERROR - video#ko@lkm/single: [rc=1] ERROR: Module video is in use by i915
+  ERROR - crc32c#ko@lkm/single: [rc=1] ERROR: Module crc32c is in use
+  WARNING - fuse#ko@lkm/single: ERROR: Module fuse is in use
+  ERROR - fuse#ko@lkm/single: [rc=1] ERROR: Module fuse is in use
+  WARNING - sctp#ko@lkm/single: ERROR: Module sctp is in use
+  WARNING - rtl8192c_common#ko@lkm/single: ERROR: Module rtl8192c_common is in use by rtl8192ce
+  ERROR - sctp#ko@lkm/single: [rc=1] ERROR: Module sctp is in use
+  ERROR - rtl8192c_common#ko@lkm/single: [rc=1] ERROR: Module rtl8192c_common is in use by rtl8192ce
+  WARNING - ts_kmp#ko@lkm/single: ERROR: Module ts_kmp is in use
+  ERROR - ts_kmp#ko@lkm/single: [rc=1] ERROR: Module ts_kmp is in use
+  WARNING - mperf#ko@lkm/single: ERROR: Module mperf is in use by acpi_cpufreq
+  WARNING - intel_agp#ko@lkm/single: ERROR: Module intel_agp is in use by i915
+  WARNING - arc4#ko@lkm/single: ERROR: Module arc4 is in use
+  ERROR - mperf#ko@lkm/single: [rc=1] ERROR: Module mperf is in use by acpi_cpufreq
+  ERROR - intel_agp#ko@lkm/single: [rc=1] ERROR: Module intel_agp is in use by i915
+  ERROR - arc4#ko@lkm/single: [rc=1] ERROR: Module arc4 is in use
+  WARNING - rtlwifi#ko@lkm/single: ERROR: Module rtlwifi is in use by rtl8192ce
+  ERROR - rtlwifi#ko@lkm/single: [rc=1] ERROR: Module rtlwifi is in use by rtl8192ce
+  WARNING - mii#ko@lkm/single: ERROR: Module mii is in use by jme
+  ERROR - mii#ko@lkm/single: [rc=1] ERROR: Module mii is in use by jme
+  WARNING - libahci#ko@lkm/single: ERROR: Module libahci is in use by ahci
+  ERROR - libahci#ko@lkm/single: [rc=1] ERROR: Module libahci is in use by ahci
+  WARNING - dccp_ipv4#ko@lkm/single: ERROR: Module dccp_ipv4 is in use
+  ERROR - dccp_ipv4#ko@lkm/single: [rc=1] ERROR: Module dccp_ipv4 is in use
+  WARNING - drm_kms_helper#ko@lkm/single: ERROR: Module drm_kms_helper is in use by i915
+  ERROR - drm_kms_helper#ko@lkm/single: [rc=1] ERROR: Module drm_kms_helper is in use by i915
+  WARNING - libphy#ko@lkm/single: ERROR: Module libphy is in use by realtek
+  ERROR - libphy#ko@lkm/single: [rc=1] ERROR: Module libphy is in use by realtek
+  WARNING - ar7part#ko@lkm/single: ERROR: Removing 'ar7part': Device or resource busy
+  ERROR - ar7part#ko@lkm/single: [rc=1] ERROR: Removing 'ar7part': Device or resource busy
+  WARNING - dm_mod#ko@lkm/single: ERROR: Module dm_mod is in use
+  ERROR - dm_mod#ko@lkm/single: [rc=1] ERROR: Module dm_mod is in use
+  WARNING - i2c_algo_bit#ko@lkm/single: ERROR: Module i2c_algo_bit is in use by i915
+  ERROR - i2c_algo_bit#ko@lkm/single: [rc=1] ERROR: Module i2c_algo_bit is in use by i915
+  WARNING - snd_hwdep#ko@lkm/single: ERROR: Module snd_hwdep is in use by snd_hda_codec
+  ERROR - snd_hwdep#ko@lkm/single: [rc=1] ERROR: Module snd_hwdep is in use by snd_hda_codec
+  WARNING - firmware_class#ko@lkm/single: ERROR: Module firmware_class is in use by rtl8192ce
+  WARNING - snd_pcm#ko@lkm/single: ERROR: Module snd_pcm is in use by snd_hda_codec_hdmi,snd_hda_intel,snd_hda_codec
+  ERROR - firmware_class#ko@lkm/single: [rc=1] ERROR: Module firmware_class is in use by rtl8192ce
+  ERROR - snd_pcm#ko@lkm/single: [rc=1] ERROR: Module snd_pcm is in use by snd_hda_codec_hdmi,snd_hda_intel,snd_hda_codec
+  $ lsmod |wc -l
+  55
+  $
