@@ -119,8 +119,8 @@ allow the removal of a group of modules such as::
 
 For that purpose we need:
 
-* depsfinder for module groups: [find_loaded_lkms|rulesets/rmmod/find_loaded_lkms]
-* depsfinder for single module: [fink_lkm_using|rulesets/rmmod/find_loaded_lkms]
+* depsfinder for module groups: [[find_loaded_lkms|rulesets/rmmod/find_loaded_lkms]]
+* depsfinder for single module: [[fink_lkm_using|rulesets/rmmod/find_loaded_lkms]]
 
 Download both files and copy them into ~/.sequencer/depsfinder
 
