@@ -1,0 +1,28 @@
+#!/bin/bash
+
+LKM_BASEDIR=/lib/modules/$(uname -r)/kernel/
+
+if test $# -ne 1;then
+    echo "Usage: $(basename $0) lkm_group_name"
+    exit 1
+fi
+
+# Replace '.' by '/'
+lkm_group=$(echo $1|sed 's,\.,/,g')
+
+if test $lkm_group == 'all';then
+    all=$(lsmod |tail -n +2|awk '{print $1}')
+else
+    all_file=$(mktemp)
+    lsmod |awk '{print $1}'|sort|uniq >all_file
+    compiled_file=$(mktemp)
+    compiled=$(find $LKM_BASEDIR/$lkm_group -name '*ko')
+    all=$(for i in $compiled;do
+        lkm_name=$(basename $i|sed 's/.ko//')
+        grep $lkm_name all_file
+    done)
+fi
+
+for i in $all;do
+    echo $i#ko@lkm
+done

@@ -1,0 +1,14 @@
+#!/bin/bash
+
+if test $# -ne 1;then
+    echo "Usage: $(basename $0) module_name"
+    exit 1
+fi
+
+module=$1
+# WARNING: the space is important here!
+USING=$(lsmod |awk "/^$module / {print \$4}"|sed 's/,/\n/g')
+
+for i in $USING;do
+    echo $i#ko@lkm
+done

@@ -63,5 +63,112 @@ Execute::
 
  $ sequencer ping <host> <group>
 
+For example::
+
+ $ sequencer ping 10.0.0.[1-254]
+
+Output aggregation should be done with clubak (from ClusterShell) as in::
+
+ $ sequencer ping rack[1-50]|clubak -c
 
 
+
+Smart Loadable Kernel Module Unloading
+=============================================
+
+Currently under Linux, at least on my distribution (Gentoo), a vast
+number of modules are loaded by default. Most of them are not used (at
+a given moment). For example, loading the module driver for your
+ethernet device is useless if your are using your wifi device to
+access the net. In such a situation, the ethernet driver can be
+unloaded. Doing so might seem an easy task: just do::
+
+  $ sudo modprobe -r <module_name>
+
+Unfortunately, this will only remove the said module (and all its
+dependencies) if it is currently unused and a leaf in the graph of
+modules dependencies. In such a situation I am tired removing each
+module one after the other before reaching a point where the original
+module can be removed. This is a situation where the sequencer can be
+used: you have a graph of dependencies between components (here:
+loadable kernel module alias lkm) and you want to execute an action
+(rmmod) on each such module in a given order.
+
+Let's start by loading all possible modules into the current kernel so
+we will have a big set of module to unload (this is not required
+though)::
+
+  $ for i in $(find /lib/modules/$(uname -r)/ -name '*ko');do sudo modprobe $(basename $i|sed 's/.ko//');done
+
+Dont't worry, you will see lots of error messages: most of them just
+say that you do not have the device related to the module your are
+loading.
+
+The current list of loaded modules is::
+
+
+ $ lsmod |wc -l
+ 1692
+ $
+
+We will now configure the sequencer so we can specify any module and
+it will do whatever is required to remove it if possible. We will also
+allow the removal of a group of modules such as::
+
+ $ sequencer rmmod drivers.net#group@lkm
+
+For that purpose we need:
+
+* depsfinder for module groups: [find_loaded_lkms|rulesets/lkm-example/find_loaded_lkms]
+* depsfinder for single module: [fink_lkm_using|rulesets/lkm-example/find_loaded_lkms]
+
+Download both files and copy them into ~/.sequencer/depsfinder
+
+Adapt the sequencer [[configuration
+file|Advanced#wiki-configuration-file]] accordingly if required:
+
+* Change the depsfinder_path entry so it points towards the directory
+  you copied depsfinder files into::
+
+depsfinder_path = /home/pierre/.sequencer/depsfinder
+
+Currently it is not possible (to my knowledge) to get what is using a
+given module. The output of the ``lsmod`` command is useless here: it
+shows which other module is using a given module, not what program, or
+device needs it. As an example, on my laptop, I have::
+
+  $ lsmod |grep '^battery'
+  battery                 7360  0
+  $
+
+But, while the ``Used by`` column is empty, still various programs are
+using that module to fetch various information on my battery status::
+
+  $ acpi
+  Battery 0: Charging, 64%, rate information unavailable
+  $ sudo rmmod battery
+  $ acpi
+  $
+
+So you see, now, the battery information is no more
+available. Therefore, it is hard to know which module is actually used
+by something. Unless we have a better option, we will specify by hand
+the modules that we do not want to remove into the file:
+``~/.sequencer/filter/used_modules``. The filtering feature of the
+sequencer will then be used to prevent those modules from being
+removed. This file can be initialized by the following instruction::
+
+  $ /usr/sbin/lspci -k|awk '/Kernel modules: / {print $3}' >> ~/.sequencer/filter/used_modules
+
+Add in that file other modules you consider as 'not-to-be-removed'::
+
+  $ echo -e 'battery\nprocessor\nthermal' >> ~/.sequencer/filter/used_modules
+
+Finally, create the rules::
+
+  $ sequencer dbadd rmmod all group@lkm '%id =~ ^.*#group@lkm$' NONE 'find_loaded_lkms %name'  single 'Remove group of modules'
+  $ sequencer dbadd rmmod single ko@lkm "bash -c \"! grep %name $HOME/.sequencer/filter/used_modules\"" 'sudo /sbin/rmmod %name' single 'Remove a module after all its dependencies'
+
+Note that we use ``sudo /sbin/rmmod`` to remove individual modules.
+
+So dbshow should give:

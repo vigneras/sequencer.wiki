@@ -1,0 +1,3 @@
+#!/bin/bash
+
+/usr/sbin/lspci -k|awk '/Kernel modules: / {print $3}'
