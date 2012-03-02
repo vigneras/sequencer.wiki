@@ -24,7 +24,7 @@ the sequencer. You will find it at::
 Do not modify this file. Instead, copy it to the configuration
 directory (here, in the user home)::
 
-  $ cp $(find /usr/lib*/python* ~/.local/lib*/python* -path '*sequencer-*/conf/config' 2>/dev/null') ~/.sequencer/config
+  $ cp $(find /usr/lib*/python* ~/.local/lib*/python* -path '*sequencer-*/conf/config' 2>/dev/null) ~/.sequencer/config
 
 and modify the copy::
 
@@ -112,7 +112,7 @@ In the `configuration file`_, modify lines::
   guesser.module.name = sequencer.guesser
   guesser.factory.params = None
 
-Into:
+Into::
 
   guesser.module.name = myguesser
   guesser.factory.params = None
