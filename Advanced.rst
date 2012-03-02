@@ -35,7 +35,7 @@ The packaged ``config`` file is self-documented.
 Executing action remotely (ssh)
 -------------------------------
 
-By default, the sequencer execute actions locally. If the command
+By default, the sequencer executes actions locally. If the command
 specified in the column action should be executed remotely, prefix it
 by the symbol '@'. For example::
 
