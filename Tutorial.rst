@@ -390,7 +390,7 @@ table for the ruleset ``pings`` is currently::
 display.*
 
 The rules graph can be generated using the ``graphrules`` sequencer
-action:
+action::
 
   $ sequencer graphrules pings -o /tmp/pings.rg.dot
   $
@@ -427,7 +427,7 @@ representation of the computed sequence of actions (called the
 The file /tmp/pings.ag.dot is a valid DOT file that can be parsed by
 any DOT reader such as [[Graphviz|http://www.graphviz.org/]]::
 
-  $ dot -T x11 -Kneato pings.ag.dot
+  $ dot -T x11 -Kneato /tmp/pings.ag.dot
 
 *Note: we use the ``neato`` layout here. See ``dot (1)`` man page for
 details.*
@@ -483,7 +483,7 @@ the dependency graph, that is the output of the first stage::
 The file /tmp/pings.dg.dot is a valid DOT file that can be parsed by
 any DOT reader such as [[Graphviz|http://www.graphviz.org/]]::
 
-  $ dot -T x11 -Kdot pings.dg.dot
+  $ dot -T x11 -Kdot /tmp/pings.dg.dot
 
 *Note: we use the ``dot`` layout here. See ``dot (1)`` man page for
 details.*
