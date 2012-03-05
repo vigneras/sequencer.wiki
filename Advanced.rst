@@ -89,7 +89,9 @@ implementation, do the following:
 
 #. Download the guesser  [[example|rulesets/pings-example/myguesser.py]]
 #. Store it somewhere, say in ``/tmp``
-#. Test with the guesser script using our implementation::
+#. Test with the guesser script using our implementation.
+
+The last step can be done with the following instruction::
 
   $ PYTHONPATH=/tmp guesser --module=myguesser world clients servers host[1-3]
   host1#ip@host
