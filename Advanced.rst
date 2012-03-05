@@ -66,7 +66,7 @@ First step: guesser implementation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 You first have to implement a function called ``get_guesser(param)``
-in your own module (e.g. ``myguesser``). This sequencer will call this
+in your own module (e.g. ``myguesser``). The sequencer will call this
 function with a string parameter. This string can be anything you
 want. For example, it can be a database name, where your guesser will
 fetch types and categories.
@@ -85,10 +85,12 @@ A trivial implementation is available
 just ``world``, ``clients`` or ``servers``, it expands it to
 ``world#fake@group``, ``clients#fake@group`` and
 ``servers#fake@group`` respectively. To test our guesser
-implementation, do the following.
+implementation, do the following:
 
-# Download the guesser [[example|rulesets/pings-example/myguesser.py]] and store it somewhere, say in ``/tmp``
-# Test with the guesser script using our implementation::
+#. Download the guesser [[example|rulesets/pings-example/myguesser.py]]
+ and store it somewhere, say in ``/tmp``
+
+#. Test with the guesser script using our implementation::
 
   $ PYTHONPATH=/tmp guesser --module=myguesser world clients servers host[1-3]
   host1#ip@host
