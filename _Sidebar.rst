@@ -10,3 +10,4 @@ Table of contents
 * [[Contribute]]
 * [[Rulesets]]
 * [[Getting Help|Help]]
+* [[Howto: Using ISE API in Python scripts]]
