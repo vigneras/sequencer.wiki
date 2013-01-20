@@ -1,6 +1,6 @@
 * USENIX LISA'11: Sequencer: Smart Control of Hardware and Software Components in Clusters (and Beyond).
 
-  - Article from USENIX web site: http://static.usenix.org/event/lisa11/tech/full_papers/Vigneras.pdf
-  - Article from GitHub web site: [[|publications/lisa11-article.pdf]]
-  - [[Slides|publications/lisa11-slides.pdf]]
+  - Article: http://static.usenix.org/event/lisa11/tech/full_papers/Vigneras.pdf
+  - Article (mirror from GitHub): [[lisa11-article.pdf|publications/lisa11-article.pdf]]
+  - Slides: [[lisa11-slides.pdf|publications/lisa11-slides.pdf]]
 
