@@ -20,7 +20,7 @@ Comparison with other products
 
 If you have any good knowledge in those technologies, please feel free
 to `correct us
-<http://pv-bull.github.com/sequencer/index.html#contact>`_.
+<http://vigneras.github.com/sequencer/index.html#contact>`_.
 
 Func, Fabric and Capistrano
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -82,7 +82,7 @@ used by a python program.
 On the other side, Fabric allows tasks (equivalent to sequencer
 actions) to have parameters. This is currently not supported by the
 sequencer but is planned for a `next future
-<https://github.com/pv-bull/sequencer/issues/5>`_.
+<https://github.com/vigneras/sequencer/issues/5>`_.
 
 Smart handling of failures is also provided in both products but in
 very different ways.
